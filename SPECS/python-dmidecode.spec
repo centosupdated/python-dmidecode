@@ -4,7 +4,7 @@
 Summary: Python module to access DMI data
 Name: python-dmidecode
 Version: 3.10.13
-Release: 11%{?dist}
+Release: 12%{?dist}
 License: GPLv2
 Group: System Environment/Libraries
 URL: http://projects.autonomy.net.au/python-dmidecode/
@@ -22,6 +22,7 @@ Patch1: SIGILL-catcher.patch
 Patch2: dmispec-remove.patch
 # email: git postponed but planned for release
 Patch3: installed-invalid.patch
+Patch4: 0001-Harden-dmi_string-calls-with-better-NULL-checks.patch
 
 %description
 python-dmidecode is a python extension module that uses the
@@ -33,6 +34,7 @@ as python data structures or as XML data using libxml2.
 %patch1 -p1 -b .SIGILL-catcher
 %patch2 -p1 -b .dmispec-remove
 %patch3 -p1 -b .install-invalid
+%patch4 -p1
 
 %build
 make build
@@ -60,6 +62,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/python-dmidecode/
 
 %changelog
+* Mon May 22 2017 Petr Oros <poros@redhat.com> - 3.10.13-12
+- Fix segfaults when reading invalid dmidecode data
+- Resolves: #1431702
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.10.13-11
 - Mass rebuild 2014-01-24
 
