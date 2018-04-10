@@ -4,7 +4,7 @@
 Summary: Python module to access DMI data
 Name: python-dmidecode
 Version: 3.12.2
-Release: 1.1%{?dist}
+Release: 2%{?dist}
 License: GPLv2
 Group: System Environment/Libraries
 URL: http://projects.autonomy.net.au/python-dmidecode/
@@ -55,9 +55,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/python-dmidecode/
 
 %changelog
-* Mon Nov 20 2017 Petr Oros <poros@redhat.com> - 3.12.2-1.1
+* Mon Nov 6 2017 Petr Oros <poros@redhat.com> - 3.12.2-2
 - Revert interface changes
-- Resolves: #1514017
+- Resolves: #1504033
 
 * Mon Mar 13 2017 Petr Oros <poros@redhat.com> - 3.12.2-1
 - Update to new release
