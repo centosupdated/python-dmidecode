@@ -1,7 +1,7 @@
 Name: python-dmidecode
 Summary: Python module to access DMI data
 Version: 3.12.2
-Release: 13%{?dist}
+Release: 15%{?dist}
 License: GPLv2
 Group: System Environment/Libraries
 URL: http://projects.autonomy.net.au/python-dmidecode/
@@ -26,6 +26,8 @@ Summary: Python 3 module to access DMI data
 Requires: libxml2-python3
 ExclusiveArch:  x86_64
 
+Patch0: 0001-Fix-memory-type-detail-map-size.patch
+
 %description -n python3-dmidecode
 python3-dmidecode is a Python 3 extension module that uses the
 code-base of the 'dmidecode' utility, and presents the data
@@ -36,6 +38,7 @@ as Python 3 data structures or as XML data using libxml2.
 %prep
 %setup -q
 
+%patch0 -p1
 
 %build
 # Not to get undefined symbol: dmixml_GetContent
@@ -63,6 +66,14 @@ popd
 %{_datadir}/python-dmidecode/
 
 %changelog
+* Wed May 08 2019 Lianbo Jiang <lijiang@redhat.com> - 3.12.2-15
+- Fix an index out of range when calling dmidecode.memory().
+- Resolves: #1665443
+
+* Mon Apr 15 2019 Lianbo Jiang <lijiang@redhat.com> - 3.12.2-14
+- Add the gating test
+- Resolves: #1680625
+
 * Fri Sep 14 2018 Lianbo Jiang <lijiang@redhat.com> - 3.12.2-13
 - Disable build python-dmidecode package other than x86_64 architecture
 - Resolves: #1626424
