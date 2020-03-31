@@ -4,7 +4,7 @@
 Summary: Python module to access DMI data
 Name: python-dmidecode
 Version: 3.12.2
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPLv2
 Group: System Environment/Libraries
 URL: https://github.com/nima/python-dmidecode/
@@ -19,6 +19,7 @@ ExcludeArch: s390x
 
 Patch0: disable-old-smbios-warning.patch
 Patch1: revert-interface-changes.patch
+Patch2: disable_loading_dmidecodemodule_on_non_x86_64.patch
 
 %description
 python-dmidecode is a python extension module that uses the
@@ -29,6 +30,7 @@ as python data structures or as XML data using libxml2.
 %setup -q
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 
 %build
 make build
@@ -56,6 +58,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/python-dmidecode/
 
 %changelog
+* Fri Aug 02 2019 Lianbo Jiang <lijiang@redhat.com> - 3.12.2-4
+- Disable loading the dmidecodemodule on non-x86_64
+- Resolves: #1688725
+
 * Sun Jul 22 2018 Lianbo Jiang <lijiang@redhat.com> - 3.12.2-3
 - Modified upstream URL reference
 - Resolves: #1583926
