@@ -1,12 +1,16 @@
 Name: python-dmidecode
 Summary: Python module to access DMI data
-Version: 3.12.2
-Release: 15%{?dist}
+Version: 3.12.3
+Release: 2%{?dist}
 License: GPLv2
 Group: System Environment/Libraries
-URL: http://projects.autonomy.net.au/python-dmidecode/
-Source0: https://fedorahosted.org/releases/p/y/%{name}/%{name}-%{version}.tar.gz
+URL: https://github.com/nima/python-dmidecode
+Source0: https://github.com/nima/python-dmidecode/archive/refs/tags/%{name}-%{version}.tar.gz
+Patch0: 0001-Fix-dmi_cache_size_2-will-add-unit-twice.patch
+Patch1: 0002-Fix-wrong-DMI-structures-count.patch
 
+BuildRequires: make
+BuildRequires: gcc
 BuildRequires: libxml2-devel
 
 BuildRequires: python3-devel
@@ -26,8 +30,6 @@ Summary: Python 3 module to access DMI data
 Requires: libxml2-python3
 ExclusiveArch:  x86_64
 
-Patch0: 0001-Fix-memory-type-detail-map-size.patch
-
 %description -n python3-dmidecode
 python3-dmidecode is a Python 3 extension module that uses the
 code-base of the 'dmidecode' utility, and presents the data
@@ -36,24 +38,24 @@ as Python 3 data structures or as XML data using libxml2.
 
 
 %prep
-%setup -q
-
-%patch0 -p1
+%autosetup -p1
 
 %build
-# Not to get undefined symbol: dmixml_GetContent
-export CFLAGS="${CFLAGS-} -std=gnu89"
-
-make build PY_BIN=%{__python3}
+# -std=gnu89 is there to avoid `undefined symbol: dmixml_GetContent`
+export PYTHON_BIN=%{__python3}
+export PYTHON_VERSION=%{python3_version}
+export CFLAGS="%{build_cflags} -std=gnu89"
+export CC=gcc
+%make_build
 
 %install
 %{__python3} src/setup.py install --root %{buildroot} --prefix=%{_prefix}
 
 
 %check
-pushd unit-tests
-make PY_BIN=%{__python3}
-popd
+export PYTHONPATH=%{buildroot}%{python3_sitearch}
+export PYTHON_BIN=%{__python3}
+make -C unit-tests
 
 
 %files -n python3-dmidecode
@@ -66,6 +68,13 @@ popd
 %{_datadir}/python-dmidecode/
 
 %changelog
+* Fri Feb 17 2023 Lichen Liu <lichliu@redhat.com> - 3.12.3-2
+- Resolves: rhbz#2103911
+
+* Tue Feb 07 2023 Lichen Liu <lichliu@redhat.com> - 3.12.3-1
+- Resolves: rhbz#2070727
+- Resolves: rhbz#2103911
+
 * Wed May 08 2019 Lianbo Jiang <lijiang@redhat.com> - 3.12.2-15
 - Fix an index out of range when calling dmidecode.memory().
 - Resolves: #1665443
