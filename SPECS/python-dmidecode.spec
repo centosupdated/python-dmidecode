@@ -1,20 +1,11 @@
 Name: python-dmidecode
 Summary: Python module to access DMI data
-Version: 3.12.2
-Release: 27%{?dist}
+Version: 3.12.3
+Release: 2%{?dist}
 License: GPLv2
 URL: https://github.com/nima/python-dmidecode
-Source0: https://github.com/nima/python-dmidecode/archive/v%{version}/%{name}/%{name}-%{version}.tar.gz
-
-Patch0: python-dmidecode-use_python3.patch
-Patch1: 0001-fix-RESOURCE_LEAK-errors-detected-by-covscan-in-src-.patch
-Patch2: 0002-fix-RESOURCE_LEAK-error-detected-by-covscan-in-src-u.patch
-Patch3: 0003-fix-RESOURCE_LEAK-errors-detected-by-covscan-in-src-.patch
-Patch4: 0004-fix-Error-CONSTANT_EXPRESSION_RESULT-detected-by-cov.patch
-Patch5: 0005-fix-Error-MISSING_COMMA-detected-by-covscan.patch
-Patch6: 0006-fix-src-dmierror.c-55-9-warning-Wanalyzer-possible-n.patch
-Patch7: 0007-fix-Error-FORWARD_NULL-CWE-476-def23.patch
-Patch8: 0008-fix-src-dmidecodemodule.c-828-9-warning-Wanalyzer-po.patch
+Source0: https://github.com/nima/python-dmidecode/archive/refs/tags/%{name}-%{version}.tar.gz
+Patch0: 0001-Fix-dmi_cache_size_2-will-add-unit-twice.patch
 
 BuildRequires: make
 BuildRequires: gcc
@@ -70,6 +61,14 @@ make -C unit-tests
 %{_datadir}/python-dmidecode/
 
 %changelog
+* Tue Feb 07 2023 Lichen Liu <lichliu@redhat.com> - 3.12.3-2
+- Resolves: rhbz#1981868
+- Resolves: rhbz#2166716
+
+* Wed Nov 23 2022 Lichen Liu <lichliu@redhat.com> - 3.12.3-1
+- Update to 3.12.3
+- Add smbios3 support.
+
 * Sat Aug 14 2021 Coiby Xu <coxu@redhat.com> - 3.12.2-27
 - Resolves: rhbz#1938852
 - Resolves: rhbz#1992494
